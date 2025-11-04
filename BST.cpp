@@ -1,24 +1,17 @@
 #include "BST.h"
-#include <algorithm> // for std::max
+#include <algorithm>
+using namespace std;
 
-BST::BST() {
-    root = NULL;
-}
+BST::BST() { root = NULL; }
+BST::~BST() { MakeEmpty(); }
 
-BST::~BST() {
-    MakeEmpty();
-}
-
-void BST::InsertItem(int item) {
+void BST::PutItem(int item) {
     InsertItem(root, item);
 }
 
 void BST::InsertItem(TNode*& curnode, int item) {
     if (curnode == NULL) {
-        curnode = new TNode;
-        curnode->item = item;
-        curnode->left = NULL;
-        curnode->right = NULL;
+        curnode = new TNode{item, NULL, NULL};
     } else if (item < curnode->item)
         InsertItem(curnode->left, item);
     else if (item > curnode->item)
@@ -27,9 +20,7 @@ void BST::InsertItem(TNode*& curnode, int item) {
         cout << "Duplicate item ignored: " << item << endl;
 }
 
-void BST::DeleteItem(int item) {
-    DeleteItem(root, item);
-}
+void BST::DeleteItem(int item) { DeleteItem(root, item); }
 
 void BST::DeleteItem(TNode*& curnode, int item) {
     if (curnode == NULL)
@@ -45,12 +36,10 @@ void BST::DeleteItem(TNode*& curnode, int item) {
 void BST::DeleteNode(TNode*& curnode) {
     TNode* temp;
     int data;
-
     if (curnode->left == NULL && curnode->right == NULL) {
         delete curnode;
         curnode = NULL;
-    }
-    else if (curnode->left == NULL) {
+    } else if (curnode->left == NULL) {
         temp = curnode;
         curnode = curnode->right;
         delete temp;
@@ -58,8 +47,7 @@ void BST::DeleteNode(TNode*& curnode) {
         temp = curnode;
         curnode = curnode->left;
         delete temp;
-    }
-    else {
+    } else {
         GetPredecessor(curnode->left, data);
         curnode->item = data;
         DeleteItem(curnode->left, data);
@@ -105,10 +93,8 @@ int BST::GetHeight() {
 
 int BST::GetHeightHelper(TNode* curnode) {
     if (curnode == NULL)
-        return -1; 
-    int leftHeight = GetHeightHelper(curnode->left);
-    int rightHeight = GetHeightHelper(curnode->right);
-    return 1 + std::max(leftHeight, rightHeight);
+        return -1;
+    return 1 + max(GetHeightHelper(curnode->left), GetHeightHelper(curnode->right));
 }
 
 void BST::SplitBalance() {
@@ -120,7 +106,6 @@ void BST::SplitBalance() {
     StoreInOrder(root, arr, index);
 
     MakeEmpty();
-
     BuildBalancedTree(root, arr, 0, index - 1);
 }
 
@@ -135,13 +120,9 @@ void BST::StoreInOrder(TNode* node, int arr[], int& index) {
 void BST::BuildBalancedTree(TNode*& node, int arr[], int start, int end) {
     if (start > end)
         return;
-
     int mid = (start + end) / 2;
-    node = new TNode;
-    node->item = arr[mid];
-    node->left = NULL;
-    node->right = NULL;
-
+    node = new TNode{arr[mid], NULL, NULL};
     BuildBalancedTree(node->left, arr, start, mid - 1);
     BuildBalancedTree(node->right, arr, mid + 1, end);
 }
+
