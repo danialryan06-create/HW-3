@@ -29,13 +29,13 @@ public:
     BST();
     ~BST();
 
-    void InsertItem(int item);
+    void PutItem(int item);     
     void DeleteItem(int item);
     void PrintTree();
     void MakeEmpty();
-
     int GetHeight();
     void SplitBalance();
 };
 
 #endif
+
